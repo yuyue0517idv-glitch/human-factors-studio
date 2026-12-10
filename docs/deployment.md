@@ -1,5 +1,9 @@
 # GitHub Pages部署说明
 
+已发布：https://yuyue0517idv-glitch.github.io/human-factors-studio/
+
+2026-12-10 已完成公开仓库创建、main 根目录发布和线上验证。验证范围见 deployment-checks.md。后续更新可提交并推送 main，等待 Pages 构建后检查实际网址。
+
 这是无需安装依赖、无需构建的静态站点。本地双击index.html即可使用，模型调用需要联网。
 
 ## 发布

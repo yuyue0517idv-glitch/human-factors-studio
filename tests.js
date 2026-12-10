@@ -1,4 +1,4 @@
-window.TESTS_REVIEW_STATUS = "用户已确认题集（2026-12-10）；待运行正式 v1 初测";
+window.TESTS_REVIEW_STATUS = "用户已确认题集（2026-12-10）；回答标签需人工判断";
 window.TESTS = [
   {
     "id": "K01",
