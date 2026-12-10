@@ -1,14 +1,8 @@
-# Local credentials and downloaded evaluation/participant data
+# Local credentials and machine files
 .env
 .env.*
 *.pem
 *.key
 /node_modules/
-/eval_*.csv
-/draft_eval_*.csv
-/snapshot_*.json
-/study-P*.json
-/study-results*.csv
 /Thumbs.db
 /Desktop.ini
-/人因工坊_测试_*.json

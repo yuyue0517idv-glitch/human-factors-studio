@@ -1,19 +1,11 @@
 # GitHub Pages 发布检查
 
-日期：2026-12-10。仓库：yuyue0517idv-glitch/human-factors-studio，公开，分支 main，根目录 /。
-
-网站：https://yuyue0517idv-glitch.github.io/human-factors-studio/
-
-## 已完成的检查
+日期：2026-12-10。仓库：yuyue0517idv-glitch/human-factors-studio。网站：https://yuyue0517idv-glitch.github.io/human-factors-studio/
 
 - 实际 HTTPS 首页返回 200，脚本与样式正常加载。
-- 10 张知识卡与来源弹窗可用；四个主要视图在 390 / 1440px 下无横向溢出。
-- 对话输入和回答正文计算字号为 16px。
-- 线上评估页加载已确认的 15 道题，正式运行确认条件仍有效。
-- 问卷和结果导入页面可用；SUS 计算中点检查为 50。该项是计算校验，不是参与者成绩。
-- 从 GitHub Pages 页面完成一次真实 dev 模型调用：HTTP 200，日志编号 1840，服务端延迟 2506ms，回答可正常显示。此调用不计入正式评估。
-- 检查范围内无 JavaScript 运行异常。
+- 10 张知识卡、来源弹窗、4 个主要视图可用。
+- 页面在 390 / 1440px 下检查无横向溢出，对话输入和回答正文为 16px。
+- 从 GitHub Pages 页面完成真实 dev 模型调用：HTTP 200，日志编号 1840，服务端延迟 2506ms，回答正常显示。
+- 检查范围内未出现 JavaScript 运行异常。
 
-## 范围说明
-
-外部实验站点的浏览器警告仍保留，没有绕过或重新宣称该站安全。正式评估与真实用户测试的结论需各自依据原始记录，不由上线检查代替。
+外部实验站点的浏览器警告保留，未绕过，也不据此宣称外站安全。

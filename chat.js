@@ -2,8 +2,6 @@ window.safeStore = {get(k){try{return localStorage.getItem(k)}catch{return null}
 window.newSession=()=> 'hf-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
 window.escapeHTML = t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 window.downloadText=(name,text,type='text/plain;charset=utf-8')=>{const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
-window.csvCell=x=>{let s=String(x??'');if(/^[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
-window.makeCSV=rows=>'\ufeff'+rows.map(r=>r.map(window.csvCell).join(',')).join('\r\n');
 window.askAgent=async(messages,session,version='dev',externalSignal)=>{
  const C=window.CONFIG;const system=window.buildSystem(version);const keep=messages.slice(-Math.min(C.KEEP_TURNS*2-1,39));
  if(!keep.length||keep.at(-1).role!=='user')throw new Error('对话最后一条必须为用户问题');
@@ -18,10 +16,6 @@ window.askAgent=async(messages,session,version='dev',externalSignal)=>{
  if(typeof r.reply!=='string'||!r.reply.trim())throw new Error('服务器未返回有效回答');return r;
  }catch(e){if(e.name==='AbortError')throw new Error(timedOut?'等待超过 90 秒，连接已停止。服务端仍可能完成本次请求，请稍后重试。':'已停止等待；服务端仍可能完成请求。');if(e instanceof TypeError)throw new Error('连接模型服务失败，请检查网络后重试。');throw e}
  finally{clearTimeout(timeout);externalSignal?.removeEventListener('abort',cancel)}
-};
-window.labelLog=async(logId,label,note='')=>{
- const res=await fetch(CONFIG.LAB+'/api/hw3/label',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({project:CONFIG.PROJECT,log_id:logId,label,note}),signal:AbortSignal.timeout(20000)});
- let r;try{r=await res.json()}catch{throw new Error('标签服务返回格式错误')};if(!res.ok||r.ok===false)throw new Error(r.msg||'标签同步失败');return r;
 };
 /* Small, escaped block renderer. Only registered bibliography and tool IDs become controls. */
 (()=>{

@@ -27,9 +27,7 @@ window.DEEP_SKILL = `# 深挖技能：复杂作业中的工作负荷分析与设
 八、引用边界：参考文献核验范围以条目说明为准。不要声称精读未获取的全文，不输出未经核对的直接引文或页码。任务改进与验证方案是待检验的设计推断，不是论文原样结论。
 九、常见错误：负荷=任务数；跨视觉/听觉就不冲突；绩效不降=无负荷；取消报警=降风险；低TLX=绝对安全；一律培训代替设计；把四维重叠数当标定量表。均应解释条件与限制。`;
 window.getCard = id => window.KNOWLEDGE_CARDS.find(c=>c.id===id);
-window.buildSystem = function(version='dev') {
- if (version !== 'dev' && window.PROMPT_VERSIONS && window.PROMPT_VERSIONS[version]) return window.PROMPT_VERSIONS[version].system;
- if (version !== 'dev') throw new Error('该正式版本尚未冻结。请先完成审核并保存版本。');
+window.buildSystem = function() {
  const knowledge=window.KNOWLEDGE_CARDS.map(c=>'## '+c.title+'\n'+c.points.map(p=>'- '+p.term+'：'+p.definition).join('\n')+'\n参考来源：'+c.references.map(id=>'【'+id+'】'+window.REFERENCES[id].label).join('；')+'\n'+c.example).join('\n\n');
  const references=Object.entries(window.REFERENCES).map(([id,r])=>'【'+id+'】'+r.citation+'\n核验范围：'+r.access).join('\n');
  const tools=window.LAB_RESOURCES ? '# 可推荐的外部互动（不是文献证据）\n当前访问提醒：Microsoft Edge 曾对此域名显示 SmartScreen 安全警告。若推荐外站，简短提醒遇到警告应停止访问并联系维护者核查，不要求绕过防护，也不承诺网站安全。\n只在相关时推荐最多 1—2 个工具，用【LAB:memory】等目录标记；不要编造网址、锚点或把用户问题添加到链接。理论依据仍使用参考文献，不用演示替代研究。用户要求看原理、做互动或提到相关知识时可推荐；不是每个回答都必须推荐。资源冲突分与固定座位是简化示意，不能用于测量能力、判定安全或保证可同时工作。界面实验室可能需先选访客体验；不要要求输入学号或姓名。\n'+window.LAB_RESOURCES.map(r=>'【LAB:'+r.id+'】'+r.title+'：'+r.description+'；入口条件：'+r.access).join('\n') : '';
