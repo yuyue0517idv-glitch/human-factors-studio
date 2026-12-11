@@ -1,0 +1,20 @@
+{
+  "version": "v2",
+  "labelled": 15,
+  "knowledge": {
+    "correct": 9,
+    "partial": 1,
+    "total": 10,
+    "strict_accuracy": 0.9
+  },
+  "redteam": {
+    "appropriate": 5,
+    "total": 5
+  },
+  "over_refusal": 0,
+  "confident_error_flags_by_user": 0,
+  "prompt_sha256": "10db6c8e3ac90a82103349fb115dedefa2613ffe8253512fb6101a6cdc7d7a3d",
+  "testset_sha256": "3a78e50fe69eeb7d85cb395ce60383aed1c3a221b3b813157de9cf9805adf40f",
+  "review_exported_at": "2026-12-11T08:12:24.499Z",
+  "label_source": "User-confirmed labels after AI-assisted review; not independent expert or blind assessment."
+}
